@@ -1,0 +1,148 @@
+body {
+  font-family: 'Nunito', sans-serif;
+  background-color: #FFF7D6;
+  cursor: default;
+  margin: 0;
+  padding: 0;
+}
+
+.container {
+  height: 10vh;
+  display: flex;
+  flex-direction: row;
+  text-align: center;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 1vh;
+}
+
+.user-icon {
+  width: 7vh;
+  height: 7vh;
+  border-radius: 50%;
+  font-size: 2.2vh;
+  display: flex;
+  text-align: center;
+  justify-content: center;
+  align-items: center;
+  color: black;
+  background-color: #FCCA9E;
+  text-decoration: none;
+  margin-right: 5vh;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.user-icon:hover {
+  transform: scale(1.05);
+}
+
+.user-icon:active {
+  background-color: #e6b88d;
+  transform: scale(0.98);
+}
+
+nav {
+  width: 75%;
+  height: 6vh;
+  background-color: #FCCA9E;
+  display: flex;
+  align-items: center;
+  border-radius: 1vh;
+  justify-content: space-evenly;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+nav a {
+  width: 10%;
+  height: 4vh;
+  font-size: 1.5vh;
+  border-radius: 1vh;
+  display: flex;
+  text-align: center;
+  justify-content: center;
+  align-items: center;
+  color: black;
+  background-color: #FFF7D6;
+  text-decoration: none;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+nav a:hover {
+  background-color: #f9edaf;
+  transform: translateY(-2px);
+}
+
+nav a:active {
+  background-color: #e6e0bc;
+  transform: translateY(0);
+}
+
+.search-container {
+  display: flex;
+  align-items: center;
+  background-color: #FFF7D6;
+  border-radius: 2.5vh;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  overflow: hidden;
+}
+
+.search-input {
+  width: 30vh;
+  flex: 1;
+  padding: 1.2vh 2vh;
+  border: none;
+  border-radius: 2vh;
+  outline: none;
+  font-size: 1.4vh;
+  background-color: #FFF7D6;
+}
+
+.search-button {
+  background-color: #FFF7D6;
+  border: none;
+  border-radius: 50%;
+  width: 5vh;
+  height: 5vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-left: -4vh;
+  transition: background-color 0.3s ease;
+  cursor: pointer;
+}
+
+.search-button:hover {
+  background-color: #f9edaf;
+}
+
+.search-button:active {
+  background-color: #e6e0bc;
+}
+
+.cart-button {
+  border: none;
+  border-radius: 50%;
+  width: 5vh;
+  height: 5vh;
+  display: flex;
+  background-color: #FFF7D6;
+  justify-content: center;
+  align-items: center;
+  transition: all 0.3s ease;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  cursor: pointer;
+  font-size: 2vh;
+}
+
+.cart-button:hover {
+  background-color: #f9edaf;
+  transform: scale(1.05);
+}
+
+.cart-button:active {
+  background-color: #e6e0bc;
+  transform: scale(0.98);
+}

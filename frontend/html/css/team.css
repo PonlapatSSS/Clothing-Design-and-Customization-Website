@@ -1,0 +1,112 @@
+.mainContainer{
+  height: auto;
+  display: flex;
+  text-align: center;
+  justify-content: center;
+  margin-top: 2vh;
+}
+
+.box--main {
+  width: 84%;
+  height: auto;
+  border: 0.3vh solid #C4C4C4;
+  border-radius: 1vh; 
+  background-color: #FFF7D6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+  transition: box-shadow 0.3s ease;
+}
+
+.box--main:hover {
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+}
+
+.text{
+  font-size: 5vh;
+  font-weight: bolder;
+  width: fit-content;
+  height: fit-content;
+  padding-left: 4vh;
+  padding-right: 4vh;
+  margin-top: 2vh;
+  border: 0.3vh solid #C4C4C4;
+  border-radius: 1vh;
+  background-color: #FFDC9A;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.text:hover {
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+  transform: translateY(-2px);
+}
+  
+.profile-container{
+  display: flex;
+  justify-content: space-evenly;
+  margin-top: 2vh;
+  flex-wrap: wrap;
+}
+
+.profile-card {
+  width: 35vh;
+  height: 30vh;
+  padding: 2vh;
+  border: 0.2vh solid #ddd;
+  border-radius: 1vh;
+  text-align: center;
+  background-color: #f9f9f9;
+  margin: 2vh;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+}
+
+.profile-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.15);
+}
+  
+.profile-image {
+  background-color: #eee;
+  border-radius: 1vh;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+  overflow: hidden;
+}
+
+.profile-image:hover {
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+  
+.profile-image img {
+  width: 15vh;
+  transition: transform 0.3s ease;
+}
+
+.profile-image:hover img {
+  transform: scale(1.05);
+}
+  
+.profile-name {
+  font-size: 1.8vh;
+  font-weight: bold;
+  margin-top: 0.5vh;
+  margin-bottom: 0.5vh;
+  transition: color 0.3s ease;
+}
+
+.profile-card:hover .profile-name {
+  color: #FF9A3C;
+}
+  
+.profile-title {
+  font-size: 1.4vh;
+  color: #555;
+  transition: all 0.3s ease;
+}
+
+.profile-card:hover .profile-title {
+  color: #333;
+}

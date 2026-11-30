@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.3.0/font/bootstrap-icons.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="/css/nav.css">
+    <link rel="stylesheet" href=" /css/advance.css">
+    <link rel="stylesheet" href="/css/logg.css">
+    <link rel="icon" href="/img/logo.jpg" type="image/icon type">
+    <title>Yued Leaw - Advance Search</title>
+</head>
+<body>
+  <div class="container">
+    <a class="user-icon" href="userinfo">User</a>
+    <nav>
+      <a href="home">Home</a>
+      <a href="ourteam">Our Team</a>
+      <a href="management">Product/Service Management</a>
+      <div class="search-container">
+        <input type="text" class="search-input" placeholder="Search...">
+        <button class="search-button">
+          <i class="fa fa-search"></i>
+        </button>
+      </div>
+      <a href="advancesearch">Advance Search</a>
+      <button class="cart-button">
+        <i class="fa fa-shopping-cart" style="font-size:24px"></i>
+      </button>
+      <a href="#" class="log-in last-nav-item" id="loginBtn">Log-in</a>
+    </nav>
+  </div>
+
+  <div class="container">
+    <a class="user-icon" href="userinfo">User</a>
+    <nav>
+      <a href="home">Home</a>
+      <a href="ourteam">Our Team</a>
+      <a href="management">Product/Service Management</a>
+      <div class="search-container">
+        <input type="text" class="search-input" placeholder="Search...">
+        <button class="search-button">
+          <i class="fa fa-search"></i>
+        </button>
+      </div>
+      <a href="advancesearch">Advance Search</a>
+      <button class="cart-button">
+        <i class="fa fa-shopping-cart" style="font-size:24px"></i>
+      </button>
+      <a href="#" class="log-out last-nav-item" id="logoutBtn">Log-out</a>
+    </nav>
+  </div>
+  
+  <div class="whole-screen">
+    <div class="container main-log">
+      <div class="container sub-log">
+        <div class="select-text">Select User</div>
+        <div class="button admin-button">Administrator</div>
+        <div class="button user-button">Customer</div>
+      </div>
+      <button class="back-button close-btn">Back</button>
+    </div>
+  </div>
+
+  <div class="mainContainer main1">
+    <nav class="sub-nav sub1">
+      <div class="box collection">
+        <div class="text collection">Collection</div>
+        <div class="subbox collection">
+          <div class="dropdown-container">
+            <label for="type">Type</label>
+            <select id="type">
+            </select>
+        </div>
+        </div>
+      </div> 
+      <div class="box rating">
+        <div class="text rating">Rating</div>
+        <div class="subbox rating">
+          <span class="fa fa-star checked" style="font-size:30px"></span>
+          <span class="fa fa-star checked" style="font-size:30px"></span>
+          <span class="fa fa-star checked" style="font-size:30px"></span>
+          <span class="fa fa-star" style="font-size:30px"></span>
+          <span class="fa fa-star" style="font-size:30px"></span>
+        </div>
+      </div> 
+      <div class="box name">
+        <div class="text name">Product Search</div>
+        <div class="subbox name">
+          <div class="search-name-container">
+            <input type="text" id="nameSearch" class="search-name-input" placeholder="Search by name or collection...">
+            <button id="searchNameBtn" class="search-name-button">
+              <i class="fa fa-search"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </div>
+
+  <div class="mainContainer main2">
+    <nav class="sub-nav sub2">
+        
+    </nav>
+  </div>
+
+  <script src="/js/loginpop.js"></script>
+  <script src="/js/advanceSearch.js"></script>
+  <script src="/js/search.js"></script>
+</body>
+
+</html>

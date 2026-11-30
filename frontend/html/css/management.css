@@ -1,0 +1,84 @@
+.maincontainer{
+  width: 100%;
+  height: 80vh;
+  display: flex;
+  margin-top: 2vh;
+  justify-content: center;
+}
+
+.bigbox{
+  width: 84%;
+  height: 100%;
+  background-color: #FCCA9E;
+  border-radius: 2vh;
+  border: 0.3vh solid #C4C4C4;
+}
+
+.subbox{
+  width: 100%;
+  height: 7vh;
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  margin-top: 3vh;
+}
+
+.subboxbox{
+  width: auto;
+  height: 7vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.search-management{
+  width: 80vh;
+  height: 7vh;
+  border-radius: 2vh;
+  border: 0.3vh solid #C4C4C4;
+  background-color: #FFF7D6;
+  padding-left: 1vh;
+}
+
+.search-button-management{
+  background-color: #FFF7D6;
+  border: none;
+  border-radius: 50%;
+  width: 6vh;
+  height: 6vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-left: 2vh;
+  transition: background-color 0.3s ease;
+}
+.search-button-management:hover {
+  background-color: #f9edaf;
+}
+
+.search-button-management:active {
+  background-color: gray;
+}
+
+.add,.delete {
+  width: 15vh;
+  height: 4vh;
+  padding: 1.2vh;
+  display: flex;
+  background-color: #2F6FED;
+  color: white;
+  font-size: 1.8vh;
+  border: none;
+  border-radius: 10vh;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+}
+
+.add:hover,.delete:hover {
+  background-color: #1E5BCD;
+}
+
+.add:active,.delete:active {
+  background-color: gray;
+}

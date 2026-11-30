@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yued Leaw - User Info</title>
+  <link rel="stylesheet" href="/css/nav.css">
+  <link rel="stylesheet" href="/css/userinfo.css">
+  <link rel="stylesheet" href="/css/logg.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div class="container">
+    <a class="user-icon" href="userinfo">User</a>
+    <nav>
+      <a href="home">Home</a>
+      <a href="ourteam">Our Team</a>
+      <a href="management">Product/Service Management</a>
+      <div class="search-container">
+        <input type="text" class="search-input" placeholder="Search...">
+        <button class="search-button">
+          <i class="fa fa-search"></i>
+        </button>
+      </div>
+      <a href="advancesearch">Advance Search</a>
+      <button class="cart-button">
+        <i class="fa fa-shopping-cart"></i>
+      </button>
+      <a href="#" class="log-in last-nav-item" id="loginBtn">Log-in</a>
+    </nav>
+  </div>
+
+  <div class="container">
+    <a class="user-icon" href="userinfo">User</a>
+    <nav>
+      <a href="home">Home</a>
+      <a href="ourteam">Our Team</a>
+      <a href="management">Product/Service Management</a>
+      <div class="search-container">
+        <input type="text" class="search-input" placeholder="Search...">
+        <button class="search-button">
+          <i class="fa fa-search"></i>
+        </button>
+      </div>
+      <a href="advancesearch">Advance Search</a>
+      <button class="cart-button">
+        <i class="fa fa-shopping-cart"></i>
+      </button>
+      <a href="#" class="log-out last-nav-item" id="logoutBtn">Log-out</a>
+    </nav>
+  </div>
+  
+  <div class="whole-screen">
+    <div class="container main-log">
+      <div class="container sub-log">
+        <div class="select-text">Select User</div>
+        <div class="button admin-button">Administrator</div>
+        <div class="button user-button">Customer</div>
+      </div>
+      <button class="back-button close-btn">Back</button>
+    </div>
+  </div>
+
+  <div class="account-container">
+    <div class="sidebar">
+      <div class="user-info">
+        <div class="user-icon-small">User</div>
+        <div class="user-details">
+          <h3>Username</h3>
+          <a href="#" class="edit-link">
+            <i class="fa fa-pencil"></i> Edit profile
+          </a>
+        </div>
+      </div>
+      
+      <hr class="divider">
+      
+      <div class="menu-section">
+        <div class="menu-item active">
+          <i class="fa fa-user"></i>
+          <span>My Account</span>
+        </div>
+        <div class="submenu">
+          <div class="submenu-item active">Profile</div>
+          <div class="submenu-item">Address</div>
+          <div class="submenu-item">Change Password</div>
+        </div>
+      </div>
+      
+      <div class="menu-section">
+        <div class="menu-item">
+          <i class="fa fa-list"></i>
+          <span>My Purchase</span>
+        </div>
+        <div class="submenu">
+          <div class="submenu-item">To ship</div>
+          <div class="submenu-item">Completed</div>
+          <div class="submenu-item">Cancelled</div>
+        </div>
+      </div>
+      
+      <div class="menu-section">
+        <div class="menu-item">
+          <i class="fa fa-image"></i>
+          <span>My Customizing</span>
+        </div>
+        <div class="submenu">
+          <div class="submenu-item">To confirm</div>
+          <div class="submenu-item">Rejected</div>
+          <div class="submenu-item">Completed</div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="main-content">
+      <div class="account-header">
+        <h2>My Account</h2>
+        <p>Manage and protect your account</p>
+      </div>
+      
+      <hr class="content-divider">
+      
+      <div class="account-form">
+        <div class="form-content">
+          <div class="form-group">
+            <label>Username</label>
+            <input type="text" class="form-input">
+          </div>
+          
+          <div class="form-group">
+            <label>Name</label>
+            <input type="text" class="form-input">
+          </div>
+          
+          <div class="form-group">
+            <label>Email</label>
+            <div class="masked-field">
+              <span>Ji******@*mail.com</span>
+              <a href="#" class="change-link">Change</a>
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label>Phone Number</label>
+            <div class="masked-field">
+              <span>*********55</span>
+              <a href="#" class="change-link">Change</a>
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label>Gender</label>
+            <div class="radio-group">
+              <label class="radio-label">
+                <input type="radio" name="gender" checked>
+                <span>Male</span>
+              </label>
+              <label class="radio-label">
+                <input type="radio" name="gender">
+                <span>Female</span>
+              </label>
+              <label class="radio-label">
+                <input type="radio" name="gender">
+                <span>Other</span>
+              </label>
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label>Date of birth</label>
+            <div class="masked-field">
+              <span>**/01/20**</span>
+              <a href="#" class="change-link">Change</a>
+            </div>
+          </div>
+          
+          <div class="form-actions">
+            <button class="save-button">Save</button>
+          </div>
+        </div>
+        
+        <div class="profile-image">
+          <div class="user-avatar">User</div>
+          <button class="select-image-btn">Select Image</button>
+          <p class="file-info">File size: maximum 1 MB</p>
+          <p class="file-info">File extension: JPEG, .PNG</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="/js/loginpop.js"></script>
+  <script src="/js/search.js"></script>
+</body>
+</html>
