@@ -37,7 +37,21 @@ Browser ──► Front-end server (Express, :3030) ── serves HTML/CSS/JS
                     └── image storage (backend/images)
 ```
 
-**Main tables:** `t_shirt`, `pre_designed`, `customized`, `color_option_list`, `size_option_list`, `product_list`, `order`, `contains`, `added_to`, `user`, `admin`, `user_log`, `admin_log`
+### Database design
+
+There are 16 normalised MySQL tables ([`database/yuedleaw_db.sql`](database/yuedleaw_db.sql)):
+
+- **Catalogue:** `t_shirt` is the parent table. `pre_designed` and `customized` are its subtypes, and `color_option_list` and `size_option_list` hold each product's variants.
+- **Shopping:** `user`, `address`, `cart`, `added_to`, `product_list`
+- **Orders:** `payment`, `t_shirtorder`, and `contains` for the order lines
+- **Auditing:** `admin`, `admin_log`, `user_log`
+
+**13 triggers move data through the system automatically:**
+
+- A new user gets an empty cart.
+- Cart totals recalculate whenever items are added, changed or removed.
+- A payment creates an order, and the order copies the selected cart items into `contains`.
+- Admin catalogue changes and user actions (add to cart, payment, custom design) are written to the audit logs.
 
 ### API endpoints
 
@@ -76,16 +90,17 @@ Browser ──► Front-end server (Express, :3030) ── serves HTML/CSS/JS
 
 **1. Database**
 
-```sql
-CREATE DATABASE YuedLeaw_db;
-CREATE USER 'yuedleaw'@'%' IDENTIFIED BY 'change_me';
-GRANT ALL ON YuedLeaw_db.* TO 'yuedleaw'@'%';
-```
-
-Import the dump:
+The script creates the `YuedLeaw_db` database, its tables and triggers, and loads the sample data:
 
 ```bash
-mysql -u root -p YuedLeaw_db < database/yuedleaw_db.sql
+mysql -u root -p < database/yuedleaw_db.sql
+```
+
+Then create the app's database user:
+
+```sql
+CREATE USER 'yuedleaw'@'localhost' IDENTIFIED BY 'change_me';
+GRANT ALL ON YuedLeaw_db.* TO 'yuedleaw'@'localhost';
 ```
 
 **2. Back end**
@@ -106,6 +121,10 @@ npm start                 # http://localhost:3030
 ```
 
 Then open **http://localhost:3030/home**. Use `npm run dev` in either folder to auto-reload while you edit.
+
+**Demo logins** (fictional sample data): customer `demo_user` / `demo123`, admin `admin1` / `admin123`
+
+> Passwords are stored in plain text because this is a course demo. A production version would hash them, for example with bcrypt.
 
 ## Team
 

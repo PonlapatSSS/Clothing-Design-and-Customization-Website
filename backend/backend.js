@@ -178,7 +178,7 @@ app.post('/api/admin/login', async (req, res) => {
     }
 
     await connection.execute(
-      'INSERT INTO Admin_log(action_detail, action_type, time_stamp, success_status, admin_ID) VALUES(?, ?, NOW(), ?, ?)',
+      'INSERT INTO admin_log(action_detail, action_type, time_stamp, success_status, admin_ID) VALUES(?, ?, NOW(), ?, ?)',
       ['Login Into The System', 'Login', 'Success', admin.admin_ID]
     );
     
@@ -218,7 +218,7 @@ app.post('/api/user/login', async (req, res) => {
     const connection = await pool.getConnection();
     
     const [users] = await connection.execute(
-      'SELECT UserID, UserName, email, PassWord FROM User WHERE UserName = ? OR email = ?', 
+      'SELECT UserID, UserName, email, PassWord FROM user WHERE UserName = ? OR email = ?', 
       [usernameOrEmail, usernameOrEmail]
     );
     
@@ -300,7 +300,7 @@ app.get('/api/productsview', async (req, res) => {
     const connection = await pool.getConnection();
     const query = `SELECT pd.*,t.product_name, t.price, t.description,cl.imagePath
                    FROM pre_designed pd 
-                   JOIN T_shirt t ON pd.product_ID = t.product_ID 
+                   JOIN t_shirt t ON pd.product_ID = t.product_ID 
                    JOIN color_option_list cl ON pd.product_ID = cl.product_ID 
                    WHERE pd.product_ID = ? AND cl.color_list = 'Black';
                    `;
@@ -400,7 +400,7 @@ app.get('/api/products', async (req, res) => {
     let query = `
       SELECT pd.*, t.product_name, t.price, cl.imagePath 
       FROM pre_designed pd 
-      JOIN T_shirt t ON pd.product_ID = t.product_ID 
+      JOIN t_shirt t ON pd.product_ID = t.product_ID 
       JOIN color_option_list cl ON pd.product_ID = cl.product_ID 
       WHERE 1=1 AND t.status = 'A'`;
     const queryParams = [];
@@ -476,7 +476,7 @@ app.post('/api/products', express.json(), async (req, res) => {
 
     try {
       const [tShirtResult] = await connection.execute(
-        'INSERT INTO T_shirt (product_name, price, status, description) VALUES (?, ?, ?, ?)',
+        'INSERT INTO t_shirt (product_name, price, status, description) VALUES (?, ?, ?, ?)',
         [productName, parseFloat(price), 'A', description || '']
       );
       const productId = tShirtResult.insertId;
@@ -568,7 +568,7 @@ app.delete('/api/products/:id', async (req, res) => {
       );
       
       await connection.execute(
-        'DELETE FROM T_shirt WHERE product_ID = ?',
+        'DELETE FROM t_shirt WHERE product_ID = ?',
         [productId]
       );
 
@@ -672,18 +672,18 @@ app.put('/api/customized/:id/status', async (req, res) => {
       
       if (status === 'A') {
         await connection.execute(
-          'UPDATE T_shirt SET status = "A" WHERE product_ID = ?',
+          'UPDATE t_shirt SET status = "A" WHERE product_ID = ?',
           [productId]
         );
       } else if (status === 'R') {
         await connection.execute(
-          'UPDATE T_shirt SET status = "R" WHERE product_ID = ?',
+          'UPDATE t_shirt SET status = "R" WHERE product_ID = ?',
           [productId]
         );
       }
       
       await connection.execute(
-        'INSERT INTO Admin_log(action_detail, action_type, time_stamp, success_status, admin_ID) VALUES(?, ?, NOW(), ?, ?)',
+        'INSERT INTO admin_log(action_detail, action_type, time_stamp, success_status, admin_ID) VALUES(?, ?, NOW(), ?, ?)',
         [`${status === 'A' ? 'Approved' : 'Rejected'} customized order #${productId}`, `${status === 'A' ? 'Approved' : 'Rejected'}`, 'Success', adminid]
       );
       
@@ -738,7 +738,7 @@ app.post('/api/customized', express.json(), async (req, res) => {
 
     try {
       const [tShirtResult] = await connection.execute(
-        'INSERT INTO T_shirt (product_name, price, status, description) VALUES (?, ?, ?, ?)',
+        'INSERT INTO t_shirt (product_name, price, status, description) VALUES (?, ?, ?, ?)',
         [`Custom Design from ${userid}`, 590.00, 'N', 'Customized t-shirt design']
       );
       
@@ -794,7 +794,7 @@ app.post('/api/user/logout', async (req, res) => {
     
     if(adminid > 0){
       await connection.execute(
-        'INSERT INTO Admin_log(action_detail, action_type, time_stamp, success_status, admin_ID) VALUES(?, ?, NOW(), ?, ?)',
+        'INSERT INTO admin_log(action_detail, action_type, time_stamp, success_status, admin_ID) VALUES(?, ?, NOW(), ?, ?)',
         ['Logout From The System', 'Logout', 'Success', adminid]
       );
       console.log(`Logged out admin with ID = ${adminid}`);
